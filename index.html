@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physique Home Training | 1週間トレーニングプログラム</title>
+  <meta name="description" content="自宅で実践できるフィジーク体型を目指す1週間のトレーニングメニュー。自重＋5kgダンベルで逆三角形ボディを構築。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS RESET & BASE ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-card-hover: rgba(255, 255, 255, 0.07);
+      --bg-glass: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(255, 255, 255, 0.12);
+      --text-primary: #f0f0f5;
+      --text-secondary: #9a9ab0;
+      --text-muted: #5a5a72;
+      --accent-1: #6c5ce7;
+      --accent-2: #a29bfe;
+      --accent-3: #fd79a8;
+      --accent-gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 50%, #fd79a8 100%);
+      --accent-gradient-2: linear-gradient(135deg, #00cec9 0%, #6c5ce7 100%);
+      --success: #00b894;
+      --warning: #fdcb6e;
+      --rest-gradient: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 40px rgba(108, 92, 231, 0.15);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== BACKGROUND EFFECTS ===== */
+    .bg-effects {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .bg-orb-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent-1);
+      top: -100px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .bg-orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent-3);
+      bottom: -50px;
+      left: -50px;
+      animation-delay: -7s;
+    }
+
+    .bg-orb-3 {
+      width: 200px;
+      height: 200px;
+      background: #00cec9;
+      top: 50%;
+      left: 50%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: relative;
+      z-index: 10;
+      padding: 2rem 1.5rem 1rem;
+      text-align: center;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 1rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-badge .pulse-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-width: 400px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 1rem 1.5rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 12px 8px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+
+    /* ===== PROGRAM INFO ===== */
+    .program-info {
+      position: relative;
+      z-index: 10;
+      margin: 1rem 1.5rem;
+      padding: 1.2rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(10px);
+    }
+
+    .program-info h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .program-info ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .program-info li {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      background: rgba(108, 92, 231, 0.1);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 50px;
+    }
+
+    /* ===== DAY TABS ===== */
+    .tabs-container {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 0 0;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 0 1rem;
+      gap: 4px;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 14px 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Inter', sans-serif;
+      position: relative;
+    }
+
+    .tab-btn .tab-day {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .tab-btn .tab-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-secondary);
+    }
+
+    .tab-btn.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-1);
+    }
+
+    .tab-btn.active .tab-day {
+      color: var(--accent-2);
+    }
+
+    .tab-btn.rest-tab.active {
+      border-bottom-color: var(--success);
+    }
+
+    .tab-btn.rest-tab.active .tab-day {
+      color: var(--success);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      padding: 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== DAY PANEL ===== */
+    .day-panel {
+      display: none;
+      animation: fadeSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .day-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== DAY HEADER ===== */
+    .day-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .day-header h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .day-header .day-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .day-header .day-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 0.7rem;
+    }
+
+    .day-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: 1px solid;
+    }
+
+    .day-tag.volume { background: rgba(108, 92, 231, 0.1); border-color: rgba(108, 92, 231, 0.3); color: var(--accent-2); }
+    .day-tag.time { background: rgba(0, 206, 201, 0.1); border-color: rgba(0, 206, 201, 0.3); color: #00cec9; }
+    .day-tag.focus { background: rgba(253, 121, 168, 0.1); border-color: rgba(253, 121, 168, 0.3); color: var(--accent-3); }
+
+    /* ===== TECHNIQUE TIP ===== */
+    .technique-tip {
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.1) 0%, rgba(253, 121, 168, 0.05) 100%);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .technique-tip h3 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .technique-tip p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ===== EXERCISE BLOCK ===== */
+    .exercise-section {
+      margin-bottom: 1.2rem;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      padding-left: 4px;
+    }
+
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      margin-bottom: 10px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exercise-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent-gradient);
+      border-radius: 3px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .exercise-card:hover,
+    .exercise-card.expanded {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+      transform: translateX(2px);
+    }
+
+    .exercise-card:hover::before,
+    .exercise-card.expanded::before {
+      opacity: 1;
+    }
+
+    .exercise-card.superset {
+      border-left: 3px solid var(--accent-3);
+    }
+
+    .exercise-card.superset::before {
+      display: none;
+    }
+
+    .superset-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      background: rgba(253, 121, 168, 0.15);
+      border: 1px solid rgba(253, 121, 168, 0.3);
+      border-radius: 50px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--accent-3);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .exercise-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+
+    .exercise-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .exercise-name-en {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .exercise-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .meta-chip .icon {
+      font-size: 0.75rem;
+    }
+
+    .meta-chip.sets { color: var(--accent-2); }
+    .meta-chip.reps { color: #00cec9; }
+    .meta-chip.rest { color: var(--warning); }
+    .meta-chip.tempo { color: var(--accent-3); }
+
+    .expand-btn {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.7rem;
+    }
+
+    .expand-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-secondary);
+    }
+
+    .exercise-card.expanded .expand-btn {
+      transform: rotate(180deg);
+    }
+
+    .exercise-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .exercise-card.expanded .exercise-details {
+      max-height: 300px;
+    }
+
+    .exercise-details-inner {
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .detail-note {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      padding: 8px 10px;
+      background: rgba(108, 92, 231, 0.06);
+      border-radius: var(--radius-sm);
+    }
+
+    .detail-note strong {
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    /* ===== REST DAY ===== */
+    .rest-day-card {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(10px);
+    }
+
+    .rest-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .rest-day-card h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 0.5rem;
+    }
+
+    .rest-day-card p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      max-width: 300px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .rest-tips {
+      margin-top: 1.5rem;
+      text-align: left;
+    }
+
+    .rest-tips li {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rest-tips li:last-child {
+      border-bottom: none;
+    }
+
+    .rest-tips .tip-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== TODAY INDICATOR ===== */
+    .today-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      background: rgba(0, 184, 148, 0.15);
+      border: 1px solid rgba(0, 184, 148, 0.3);
+      border-radius: 50px;
+      font-size: 0.55rem;
+      font-weight: 700;
+      color: var(--success);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-left: 6px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 2rem;
+    }
+
+    .footer p {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-accent);
+      border-radius: 4px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 768px) {
+      .header { padding: 3rem 2rem 1.5rem; }
+      .main-content { padding: 2rem; }
+      .stats-bar { gap: 16px; }
+      .exercise-card { padding: 1.2rem; }
+    }
+
+    /* ===== EXERCISE NUMBER ===== */
+    .exercise-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--accent-gradient);
+      border-radius: 50%;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #fff;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .exercise-name-row {
+      display: flex;
+      align-items: center;
+    }
+
+    /* ===== CONNECTOR FOR SUPERSETS ===== */
+    .superset-group {
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 10px;
+    }
+
+    .superset-group::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-3), transparent);
+      border-radius: 2px;
+    }
+
+    .superset-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+      color: var(--accent-3);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+    }
+
+    /* Weight badge */
+    .weight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      background: rgba(253, 203, 110, 0.12);
+      border: 1px solid rgba(253, 203, 110, 0.25);
+      border-radius: 50px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--warning);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-effects">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-badge">
+      <span class="pulse-dot"></span>
+      Physique Home Program
+    </div>
+    <h1>1 Week Training</h1>
+    <p>自重＋5kgダンベルで作る、フィジーク体型。<br>逆三角形シルエットを自宅で構築する7日間プログラム。</p>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-value">5日</div>
+      <div class="stat-label">トレーニング</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">5kg</div>
+      <div class="stat-label">ダンベル</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">45分</div>
+      <div class="stat-label">平均所要時間</div>
+    </div>
+  </div>
+
+  <!-- Program Info -->
+  <div class="program-info">
+    <h2>💡 プログラムの特徴</h2>
+    <ul>
+      <li>🕐 TUT（テンポ3-1-3-1）</li>
+      <li>🔥 事前疲労法</li>
+      <li>💪 限界反復＋パーシャル</li>
+      <li>⚡ 短インターバル</li>
+      <li>📐 逆三角形重視</li>
+    </ul>
+  </div>
+
+  <!-- Tabs -->
+  <nav class="tabs-container">
+    <div class="tabs-scroll" id="tabsScroll">
+      <button class="tab-btn active" data-day="mon" id="tab-mon">
+        <span class="tab-day">Mon</span>
+        <span class="tab-label">Push</span>
+      </button>
+      <button class="tab-btn" data-day="tue" id="tab-tue">
+        <span class="tab-day">Tue</span>
+        <span class="tab-label">Pull</span>
+      </button>
+      <button class="tab-btn" data-day="wed" id="tab-wed">
+        <span class="tab-day">Wed</span>
+        <span class="tab-label">Legs</span>
+      </button>
+      <button class="tab-btn rest-tab" data-day="thu" id="tab-thu">
+        <span class="tab-day">Thu</span>
+        <span class="tab-label">Rest</span>
+      </button>
+      <button class="tab-btn" data-day="fri" id="tab-fri">
+        <span class="tab-day">Fri</span>
+        <span class="tab-label">肩&腕</span>
+      </button>
+      <button class="tab-btn" data-day="sat" id="tab-sat">
+        <span class="tab-day">Sat</span>
+        <span class="tab-label">Legs</span>
+      </button>
+      <button class="tab-btn rest-tab" data-day="sun" id="tab-sun">
+        <span class="tab-day">Sun</span>
+        <span class="tab-label">Rest</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ========== MONDAY: PUSH ========== -->
+    <div class="day-panel active" id="panel-mon">
+      <div class="day-header">
+        <h2>🔥 Push Day</h2>
+        <div class="day-subtitle">胸・肩前部・三頭筋</div>
+        <div class="day-tags">
+          <span class="day-tag volume">📊 全18セット</span>
+          <span class="day-tag time">⏱ 約45分</span>
+          <span class="day-tag focus">🎯 胸上部 & 肩幅</span>
+        </div>
+      </div>
+
+      <div class="technique-tip">
+        <h3>⚙️ 本日のテクニック</h3>
+        <p>事前疲労法：アイソレーション種目で先に筋肉を疲労させてからコンパウンド種目へ移行します。5kgでも強烈な刺激が入ります。テンポは<strong>3-1-3-1</strong>（3秒で下ろす→1秒静止→3秒で上げる→1秒静止）を厳守してください。</p>
+      </div>
+
+      <!-- Pre-Exhaust Superset -->
+      <div class="exercise-section">
+        <div class="section-label">事前疲労スーパーセット</div>
+        <div class="superset-group">
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">⚡ Superset A-1</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">1</span>
+                  <span class="exercise-name">ダンベルフライ</span>
+                </div>
+                <div class="exercise-name-en">Dumbbell Fly (5kg×2)</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 4セット</span>
+                  <span class="meta-chip reps">💎 15-20回</span>
+                  <span class="meta-chip tempo">⏳ 3-1-3-1</span>
+                  <span class="weight-badge">🏋️ 5kg×2</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>床に寝て行うフロアフライ。3秒かけてゆっくり開き、胸のストレッチを最大限に感じたら1秒保持。3秒かけて閉じ、頂点で胸を強く絞って1秒保持。最終セットは限界後にパーシャルレップ（可動域半分）を5回追加。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="superset-connector">↕ レストなしで続行</div>
+
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">⚡ Superset A-2</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">2</span>
+                  <span class="exercise-name">プッシュアップ（ワイド）</span>
+                </div>
+                <div class="exercise-name-en">Wide Push-Up</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 4セット</span>
+                  <span class="meta-chip reps">💎 限界まで</span>
+                  <span class="meta-chip rest">😤 60秒休</span>
+                  <span class="meta-chip tempo">⏳ 3-1-2-0</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>フライで事前疲労した胸に追い打ち。手幅は肩幅の1.5倍。3秒かけて下ろし、胸が床スレスレで1秒静止。限界が来たら膝をついて（ニーリング）さらに5回追加。<strong>スーパーセット後のインターバルは60秒。</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incline Focus -->
+      <div class="exercise-section">
+        <div class="section-label">胸上部フォーカス</div>
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">3</span>
+                <span class="exercise-name">インクラインプッシュアップ + フライコンボ</span>
+              </div>
+              <div class="exercise-name-en">Decline Push-Up → Incline Fly Combo</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 腕立て10回+フライ12回</span>
+                <span class="meta-chip rest">😤 60秒休</span>
+                <span class="weight-badge">🏋️ 5kg×2</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>足を椅子に乗せたデクラインプッシュアップを10回行い、すぐにクッション等で上体を高くした状態でインクラインフライを12回行うコンボセット。胸上部の発達にフォーカス。ネガティブ動作を特に意識。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shoulders -->
+      <div class="exercise-section">
+        <div class="section-label">肩（前部・中部）</div>
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">4</span>
+                <span class="exercise-name">ダンベルショルダープレス</span>
+              </div>
+              <div class="exercise-name-en">Seated Dumbbell Shoulder Press (5kg×2)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 15-20回</span>
+                <span class="meta-chip rest">😤 45秒休</span>
+                <span class="meta-chip tempo">⏳ 3-1-2-1</span>
+                <span class="weight-badge">🏋️ 5kg×2</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>壁に背中をつけて座り、反動を使わずストリクトに行う。3秒でゆっくり下ろし、耳の横で1秒止めてストレッチを感じる。最終セットはドロップセットとして、ダンベルを下ろした後にパイクプッシュアップを限界まで行う。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">5</span>
+                <span class="exercise-name">サイドレイズ（3ウェイ）</span>
+              </div>
+              <div class="exercise-name-en">3-Way Lateral Raise (5kg×2)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 7+7+7回</span>
+                <span class="meta-chip rest">😤 45秒休</span>
+                <span class="weight-badge">🏋️ 5kg×2</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>メカニカルドロップセット方式。①まず前傾姿勢でサイドレイズ7回（最も辛いポジション）→②直立サイドレイズ7回→③チーティングサイドレイズ7回を<strong>ノンストップ</strong>で行う。肩の中部を徹底的にバーンさせる。肩幅を広げる最重要種目。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Triceps -->
+      <div class="exercise-section">
+        <div class="section-label">三頭筋</div>
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">6</span>
+                <span class="exercise-name">ダイヤモンドプッシュアップ</span>
+              </div>
+              <div class="exercise-name-en">Diamond Push-Up</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 限界まで</span>
+                <span class="meta-chip rest">😤 45秒休</span>
+                <span class="meta-chip tempo">⏳ 3-1-2-0</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>両手の親指と人差し指でダイヤモンド形を作り、プッシュアップ。3秒ネガティブを厳守。限界が来たら膝付きに移行して追加レップ。最終セットは限界後にアイソメトリックホールド（最下部で10秒キープ）で追い込む。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">7</span>
+                <span class="exercise-name">オーバーヘッドトライセプスEXT</span>
+              </div>
+              <div class="exercise-name-en">Overhead Dumbbell Triceps Extension (5kg×1)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 2セット</span>
+                <span class="meta-chip reps">💎 各腕15-20回</span>
+                <span class="meta-chip rest">😤 30秒休</span>
+                <span class="meta-chip tempo">⏳ 3-1-2-0</span>
+                <span class="weight-badge">🏋️ 5kg×1</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>片手5kgを頭上に持ち、肘を固定してゆっくり後方に下ろす。ストレッチポジションで最大限伸ばし、三頭筋長頭を重点的にターゲット。左右交互に行い、各セット後は30秒だけ休んで反対側へ。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TUESDAY: PULL ========== -->
+    <div class="day-panel" id="panel-tue">
+      <div class="day-header">
+        <h2>💪 Pull Day</h2>
+        <div class="day-subtitle">背中・二頭筋・リアデルト</div>
+        <div class="day-tags">
+          <span class="day-tag volume">📊 全19セット</span>
+          <span class="day-tag time">⏱ 約50分</span>
+          <span class="day-tag focus">🎯 逆三角形 & 広背筋</span>
+        </div>
+      </div>
+
+      <div class="technique-tip">
+        <h3>⚙️ 本日のテクニック</h3>
+        <p>ダンベルローイング系種目では<strong>肩甲骨の寄せ</strong>を徹底します。軽い重量でも「背中で引く」意識と3秒ネガティブで背中の筋繊維を最大限動員します。懸垂ができない環境でもローイングのバリエーションで十分カバーできます。</p>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">広背筋メイン</div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">1</span>
+                <span class="exercise-name">ワンアームダンベルロー</span>
+              </div>
+              <div class="exercise-name-en">One-Arm Dumbbell Row (5kg)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 4セット</span>
+                <span class="meta-chip reps">💎 各腕15-20回</span>
+                <span class="meta-chip rest">😤 45秒休</span>
+                <span class="meta-chip tempo">⏳ 2-2-3-0</span>
+                <span class="weight-badge">🏋️ 5kg×1</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>椅子に片手をつき、2秒で引き上げて頂点で肩甲骨を寄せて2秒ホールド、3秒かけて下ろす。最大のストレッチと最大の収縮を意識。最終セットは限界後にチーティングで3回追加し、ネガティブ5秒でコントロール。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">2</span>
+                <span class="exercise-name">ベントオーバーダンベルロー</span>
+              </div>
+              <div class="exercise-name-en">Bent-Over Dumbbell Row (5kg×2)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 4セット</span>
+                <span class="meta-chip reps">💎 15-20回</span>
+                <span class="meta-chip rest">😤 60秒休</span>
+                <span class="meta-chip tempo">⏳ 2-2-3-0</span>
+                <span class="weight-badge">🏋️ 5kg×2</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>上体を45度に前傾させ、両手でダンベルを同時に引き上げる。おへそに向かって引き、頂点で2秒間肩甲骨を強く寄せる。3秒かけて下ろしながら広背筋のストレッチを感じる。手首の角度を回外（小指を上に）にすると広背筋下部へ、回内にすると上部へ刺激が変わる。セットごとにグリップを変える。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">3</span>
+                <span class="exercise-name">リバーススノーエンジェル</span>
+              </div>
+              <div class="exercise-name-en">Reverse Snow Angel (自重)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 12-15回</span>
+                <span class="meta-chip rest">😤 45秒休</span>
+                <span class="meta-chip tempo">⏳ 3-1-3-1</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>うつ伏せに寝て、腕を体側から頭上へ弧を描くように動かす。常に手を床から5cm浮かせた状態をキープし、背中全体（特に菱形筋・僧帽筋中下部）にアイソメトリックな負荷をかけ続ける。非常にゆっくり動かすことで軽負荷でも効果絶大。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">リアデルト</div>
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">4</span>
+                <span class="exercise-name">ベントオーバーリアレイズ</span>
+              </div>
+              <div class="exercise-name-en">Bent-Over Rear Delt Raise (5kg×2)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 4セット</span>
+                <span class="meta-chip reps">💎 15-20回</span>
+                <span class="meta-chip rest">😤 30秒休</span>
+                <span class="meta-chip tempo">⏳ 2-2-3-0</span>
+                <span class="weight-badge">🏋️ 5kg×2</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>上体を深く前傾（ほぼ水平）にし、肘を軽く曲げて弧を描くように上げる。頂点で2秒ホールド。肩後部の収縮を感じたら3秒で下ろす。インターバル30秒の短い休息で代謝ストレスを最大化。フィジークの立体的な肩に不可欠な種目。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">二頭筋</div>
+
+        <div class="superset-group">
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">⚡ Superset B-1</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">5</span>
+                  <span class="exercise-name">インクラインダンベルカール</span>
+                </div>
+                <div class="exercise-name-en">Incline Dumbbell Curl (5kg×2)</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 3セット</span>
+                  <span class="meta-chip reps">💎 12-15回</span>
+                  <span class="meta-chip tempo">⏳ 2-1-4-0</span>
+                  <span class="weight-badge">🏋️ 5kg×2</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>クッションや丸めた布団で上体を30-45度に傾けて行う。腕を後方に垂らした状態からカールし、二頭筋長頭を最大ストレッチ。<strong>ネガティブ4秒</strong>が最重要。肘の位置を絶対に動かさない。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="superset-connector">↕ レストなしで続行</div>
+
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">⚡ Superset B-2</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">6</span>
+                  <span class="exercise-name">ハンマーカール</span>
+                </div>
+                <div class="exercise-name-en">Hammer Curl (5kg×2)</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 3セット</span>
+                  <span class="meta-chip reps">💎 限界まで</span>
+                  <span class="meta-chip rest">😤 45秒休</span>
+                  <span class="meta-chip tempo">⏳ 2-1-3-0</span>
+                  <span class="weight-badge">🏋️ 5kg×2</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>ニュートラルグリップ（手のひらを向かい合わせ）で行い、腕橈骨筋と上腕筋をターゲット。インクラインカールで事前疲労した後に行うため、5kgでも十分な負荷。限界が来たら交互カール（オルタネイト）に切り替えて追い込む。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bonus: Face Pull alternative -->
+      <div class="exercise-section">
+        <div class="section-label">仕上げ</div>
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">7</span>
+                <span class="exercise-name">プローンY-T-Wレイズ</span>
+              </div>
+              <div class="exercise-name-en">Prone Y-T-W Raise（自重 or 軽量）</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 2セット</span>
+                <span class="meta-chip reps">💎 各ポジション8回</span>
+                <span class="meta-chip rest">😤 30秒休</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>うつ伏せで、Y（バンザイ）→T（真横）→W（肘を曲げて引く）の3ポジションを各8回ずつ連続で行う。僧帽筋下部・菱形筋・ローテーターカフの強化と姿勢改善に効果的。フィジークの美しい背中のラインに必須のアクティベーション種目。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== WEDNESDAY: LEGS & CORE ========== -->
+    <div class="day-panel" id="panel-wed">
+      <div class="day-header">
+        <h2>🦵 Legs & Core Day</h2>
+        <div class="day-subtitle">大腿四頭筋・ハムストリングス・臀筋・腹筋</div>
+        <div class="day-tags">
+          <span class="day-tag volume">📊 全18セット</span>
+          <span class="day-tag time">⏱ 約50分</span>
+          <span class="day-tag focus">🎯 脚全体 & ウエスト引締</span>
+        </div>
+      </div>
+
+      <div class="technique-tip">
+        <h3>⚙️ 本日のテクニック</h3>
+        <p>自重トレーニングでも<strong>片脚種目（ユニラテラル）</strong>を取り入れることで負荷を倍増させます。さらに各セットの後半は<strong>1.5レップ法</strong>（ボトムで一度半分まで上げて下ろし、そこからフルに上げる＝1回）で追い込みます。</p>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">大腿四頭筋</div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">1</span>
+                <span class="exercise-name">ゴブレットスクワット</span>
+              </div>
+              <div class="exercise-name-en">Goblet Squat (5kg×2 or 10kg合わせ持ち)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 4セット</span>
+                <span class="meta-chip reps">💎 15-20回</span>
+                <span class="meta-chip rest">😤 60秒休</span>
+                <span class="meta-chip tempo">⏳ 3-2-2-0</span>
+                <span class="weight-badge">🏋️ 10kg</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>ダンベル2つを胸の前で縦に合わせ持ち、10kgの負荷でスクワット。3秒かけてボトムまで下ろし、<strong>ボトムで2秒ホールド</strong>（パウズドスクワット）。後半の5回は1.5レップ法に切り替え。膝がつま先より前に出ないよう、お尻を後ろに引くフォームを意識。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">2</span>
+                <span class="exercise-name">ブルガリアンスプリットスクワット</span>
+              </div>
+              <div class="exercise-name-en">Bulgarian Split Squat (5kg×2)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット（各脚）</span>
+                <span class="meta-chip reps">💎 12-15回</span>
+                <span class="meta-chip rest">😤 45秒休</span>
+                <span class="meta-chip tempo">⏳ 3-1-2-0</span>
+                <span class="weight-badge">🏋️ 5kg×2</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>後ろ足を椅子やソファに乗せ、片脚に体重＋10kgを集中。3秒で下ろし、膝が90度になったら1秒静止。片脚で5kg×2を持つと実質的にはかなりの負荷になる。<strong>最終セットは限界後にダンベルを置いて自重で5回追加。</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">3</span>
+                <span class="exercise-name">シシースクワット</span>
+              </div>
+              <div class="exercise-name-en">Sissy Squat (自重)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 10-15回</span>
+                <span class="meta-chip rest">😤 45秒休</span>
+                <span class="meta-chip tempo">⏳ 3-0-2-1</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>壁や柱に片手をついてバランスを取り、膝を前に突き出しながら上体を後方に倒す。大腿四頭筋、特に内側広筋と大腿直筋にフォーカスしたアイソレーション種目。自重のみでも非常にキツく、フィジーク選手の脚づくりに重宝する種目。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">ハムストリングス & 臀筋</div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">4</span>
+                <span class="exercise-name">ダンベルルーマニアンデッドリフト</span>
+              </div>
+              <div class="exercise-name-en">Dumbbell Romanian Deadlift (5kg×2)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 4セット</span>
+                <span class="meta-chip reps">💎 15-20回</span>
+                <span class="meta-chip rest">😤 60秒休</span>
+                <span class="meta-chip tempo">⏳ 3-1-2-1</span>
+                <span class="weight-badge">🏋️ 5kg×2</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>膝を軽く曲げた状態から、お尻を後方に引きながらダンベルを脛前面に沿って下ろす。ハムストリングスのストレッチを最大限に感じたら1秒静止。3秒かけてゆっくり下ろすネガティブ動作が鍵。臀筋を絞めて立ち上がり、頂点で1秒ホールド。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">5</span>
+                <span class="exercise-name">シングルレッグヒップスラスト</span>
+              </div>
+              <div class="exercise-name-en">Single-Leg Hip Thrust（自重 or 5kg）</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット（各脚）</span>
+                <span class="meta-chip reps">💎 12-15回</span>
+                <span class="meta-chip rest">😤 30秒休</span>
+                <span class="meta-chip tempo">⏳ 2-3-2-0</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>ソファや椅子に背中をつけ、片脚を浮かせて行うヒップスラスト。<strong>頂点で3秒間のピークコントラクション</strong>（臀筋を最大限に絞る）が最重要。可能であれば腰にダンベルを1つ乗せて負荷を追加。臀筋のバーンを感じるまで止めない。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">コア & ウエスト引き締め</div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">6</span>
+                <span class="exercise-name">ハンギングニーレイズ（床版）</span>
+              </div>
+              <div class="exercise-name-en">Lying Leg Raise → Reverse Crunch</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 15回+リバースクランチ10回</span>
+                <span class="meta-chip rest">😤 30秒休</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>仰向けでレッグレイズ15回行い、そのままリバースクランチ（お尻を持ち上げる）を10回連続で行うコンボ。下腹部にフォーカスし、引き締まったウエストラインを作る。腰が反らないよう常に腰を床に押し付ける意識。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">7</span>
+                <span class="exercise-name">ストマックバキューム</span>
+              </div>
+              <div class="exercise-name-en">Stomach Vacuum</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 5セット</span>
+                <span class="meta-chip reps">💎 20-30秒ホールド</span>
+                <span class="meta-chip rest">😤 20秒休</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>フィジーク選手必須のバキュームポーズ練習。四つん這いになり、息を完全に吐き切った状態でお腹を限界まで凹ませてキープ。腹横筋を鍛え、ウエストを物理的に細く見せるための機能的トレーニング。毎日行っても良い。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== THURSDAY: REST ========== -->
+    <div class="day-panel" id="panel-thu">
+      <div class="rest-day-card">
+        <span class="rest-icon">🧘</span>
+        <h2>Active Rest Day</h2>
+        <p>身体の回復を最優先にする日。完全な休息、またはアクティブリカバリーを行います。</p>
+        <ul class="rest-tips">
+          <li><span class="tip-icon">🚶</span>20-30分の軽いウォーキングで血流を促進</li>
+          <li><span class="tip-icon">🧘</span>15分のストレッチ or ヨガで柔軟性を維持</li>
+          <li><span class="tip-icon">🛁</span>入浴で筋肉の回復を促進（38-40度、15分）</li>
+          <li><span class="tip-icon">🥩</span>タンパク質を体重×1.6-2.0g摂取（回復に最重要）</li>
+          <li><span class="tip-icon">💤</span>7-8時間の良質な睡眠を確保</li>
+          <li><span class="tip-icon">💧</span>水分を2リットル以上摂取</li>
+          <li><span class="tip-icon">🫁</span>バキュームポーズの練習はOK（5セット×30秒）</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ========== FRIDAY: SHOULDERS & ARMS ========== -->
+    <div class="day-panel" id="panel-fri">
+      <div class="day-header">
+        <h2>🔱 肩 & 腕 Day</h2>
+        <div class="day-subtitle">三角筋全頭・二頭筋・三頭筋</div>
+        <div class="day-tags">
+          <span class="day-tag volume">📊 全20セット</span>
+          <span class="day-tag time">⏱ 約50分</span>
+          <span class="day-tag focus">🎯 肩幅拡大 & 腕のシェイプ</span>
+        </div>
+      </div>
+
+      <div class="technique-tip">
+        <h3>⚙️ 本日のテクニック</h3>
+        <p>フィジーク体型の鍵を握る<strong>肩</strong>に特化した日。サイドレイズを高頻度で配置し、「ジャイアントセット」（4種目連続・休息なし）で代謝ストレスを最大化します。腕は「21s法」（7+7+7のパーシャルレップ）を活用。</p>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">肩 ジャイアントセット（4種目連続）</div>
+        <div class="superset-group">
+
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">🔥 Giant Set 1/4</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">1</span>
+                  <span class="exercise-name">ダンベルアーノルドプレス</span>
+                </div>
+                <div class="exercise-name-en">Arnold Press (5kg×2)</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 3ラウンド</span>
+                  <span class="meta-chip reps">💎 12回</span>
+                  <span class="meta-chip tempo">⏳ 2-1-3-0</span>
+                  <span class="weight-badge">🏋️ 5kg×2</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>座った状態でダンベルを顔の前に持ち、手のひらを自分に向けた状態から回旋しながらプレス。肩の前部と中部を同時にターゲット。3秒ネガティブで下ろしながら手のひらを元の向きに戻す。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="superset-connector">↕ レストなし</div>
+
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">🔥 Giant Set 2/4</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">2</span>
+                  <span class="exercise-name">サイドレイズ</span>
+                </div>
+                <div class="exercise-name-en">Lateral Raise (5kg×2)</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 3ラウンド</span>
+                  <span class="meta-chip reps">💎 15回</span>
+                  <span class="meta-chip tempo">⏳ 2-1-3-0</span>
+                  <span class="weight-badge">🏋️ 5kg×2</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>アーノルドプレスで事前疲労した状態で行うサイドレイズ。小指側をやや上に傾けて肩中部に効かせる。3秒かけて下ろすネガティブを厳守。肘は軽く曲げ、「水を注ぐように」上げるイメージ。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="superset-connector">↕ レストなし</div>
+
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">🔥 Giant Set 3/4</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">3</span>
+                  <span class="exercise-name">フロントレイズ（交互）</span>
+                </div>
+                <div class="exercise-name-en">Alternating Front Raise (5kg×2)</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 3ラウンド</span>
+                  <span class="meta-chip reps">💎 各腕10回</span>
+                  <span class="meta-chip tempo">⏳ 2-1-3-0</span>
+                  <span class="weight-badge">🏋️ 5kg×2</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>交互に上げるフロントレイズ。サムアップ（親指を上）で行い、肩関節にやさしいフォームで。肩の高さまで上げたら1秒キープ、3秒で下ろす。片方が動いている間もう片方は保持することで休ませない。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="superset-connector">↕ レストなし</div>
+
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">🔥 Giant Set 4/4</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">4</span>
+                  <span class="exercise-name">ベントオーバーリアレイズ</span>
+                </div>
+                <div class="exercise-name-en">Bent-Over Rear Raise (5kg×2)</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 3ラウンド</span>
+                  <span class="meta-chip reps">💎 15回</span>
+                  <span class="meta-chip rest">😤 90秒休（1ラウンド後）</span>
+                  <span class="weight-badge">🏋️ 5kg×2</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>ジャイアントセットの最後。上体を前傾し、リアデルトを意識して後方に上げる。4種目連続で行い、このリアレイズが終わったら<strong>90秒の完全休息</strong>。3ラウンド繰り返し。肩がパンプで張り裂けそうになるのが正解。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">追加サイドレイズ（肩幅追求）</div>
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">5</span>
+                <span class="exercise-name">ドロップセット サイドレイズ</span>
+              </div>
+              <div class="exercise-name-en">Drop Set: DB → Bodyweight Lateral Raise</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 2セット</span>
+                <span class="meta-chip reps">💎 5kg限界→自重限界</span>
+                <span class="meta-chip rest">😤 60秒休</span>
+                <span class="weight-badge">🏋️ 5kg→0kg</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>5kgでサイドレイズを限界まで行い、すぐにダンベルを下ろして自重（手を振り上げる動作）で限界まで追い込むドロップセット。肩中部を完全に焼き尽くす仕上げ種目。自重でも辛い場合は半分の可動域でパーシャルレップ。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">二頭筋（21s法）</div>
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">6</span>
+                <span class="exercise-name">21s ダンベルカール</span>
+              </div>
+              <div class="exercise-name-en">21s Dumbbell Curl (5kg×2)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 7+7+7回</span>
+                <span class="meta-chip rest">😤 60秒休</span>
+                <span class="weight-badge">🏋️ 5kg×2</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>①ボトムからミッド（下半分）を7回→②ミッドからトップ（上半分）を7回→③フルレンジを7回の計21回をノンストップで行う。<strong>パーシャルレップの概念を最大活用</strong>した古典的テクニック。5kgでも腕がパンパンになる。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">三頭筋</div>
+
+        <div class="superset-group">
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">⚡ Superset C-1</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">7</span>
+                  <span class="exercise-name">ナロープッシュアップ</span>
+                </div>
+                <div class="exercise-name-en">Close-Grip Push-Up</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 3セット</span>
+                  <span class="meta-chip reps">💎 限界まで</span>
+                  <span class="meta-chip tempo">⏳ 3-0-2-0</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>手幅を肩幅より狭くし、肘を体に沿わせてプッシュアップ。ネガティブ3秒で三頭筋を徹底的に効かせる。限界が来たら膝つきに切り替え。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="superset-connector">↕ レストなしで続行</div>
+
+          <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="superset-badge">⚡ Superset C-2</div>
+            <div class="exercise-top">
+              <div>
+                <div class="exercise-name-row">
+                  <span class="exercise-number">8</span>
+                  <span class="exercise-name">ダンベルキックバック</span>
+                </div>
+                <div class="exercise-name-en">Dumbbell Kickback (5kg×2)</div>
+                <div class="exercise-meta">
+                  <span class="meta-chip sets">🔄 3セット</span>
+                  <span class="meta-chip reps">💎 15-20回</span>
+                  <span class="meta-chip rest">😤 45秒休</span>
+                  <span class="meta-chip tempo">⏳ 2-2-3-0</span>
+                  <span class="weight-badge">🏋️ 5kg×2</span>
+                </div>
+              </div>
+              <button class="expand-btn" aria-label="詳細を表示">▼</button>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-details-inner">
+                <div class="detail-note">
+                  <strong>ポイント：</strong>前傾姿勢で肘を固定し、ダンベルを後方に蹴り出す。<strong>伸展位で2秒ピークコントラクション</strong>（三頭筋を最大限に絞る）。3秒で戻すネガティブが重要。ナロープッシュアップ直後なので5kgでも十分に効く。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SATURDAY: LEGS 2 ========== -->
+    <div class="day-panel" id="panel-sat">
+      <div class="day-header">
+        <h2>🔥 Legs Day 2</h2>
+        <div class="day-subtitle">臀筋重視・ハム・カーフ・コア</div>
+        <div class="day-tags">
+          <span class="day-tag volume">📊 全17セット</span>
+          <span class="day-tag time">⏱ 約45分</span>
+          <span class="day-tag focus">🎯 ヒップ & ハム & ウエスト</span>
+        </div>
+      </div>
+
+      <div class="technique-tip">
+        <h3>⚙️ 本日のテクニック</h3>
+        <p>水曜日の脚トレーニングとは異なるアプローチで、<strong>ヒンジパターン（股関節伸展）</strong>とカーフを重視。後方チェーン（ハムストリングス・臀筋）を集中的に追い込み、バランスの取れた下半身を構築します。</p>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">臀筋 & ハムストリングス</div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">1</span>
+                <span class="exercise-name">ダンベルスモウスクワット</span>
+              </div>
+              <div class="exercise-name-en">Sumo Squat (10kg合わせ持ち)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 4セット</span>
+                <span class="meta-chip reps">💎 15-20回</span>
+                <span class="meta-chip rest">😤 60秒休</span>
+                <span class="meta-chip tempo">⏳ 3-2-2-0</span>
+                <span class="weight-badge">🏋️ 10kg</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>足幅を広く取り、つま先を外に向けて行うワイドスクワット。ダンベル2つを縦に合わせ持ち、股の間に吊り下げる。内転筋と臀筋をメインターゲット。<strong>ボトムで2秒ポーズ</strong>し、内ももと臀筋のストレッチを最大限に感じる。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">2</span>
+                <span class="exercise-name">シングルレッグRDL</span>
+              </div>
+              <div class="exercise-name-en">Single-Leg Romanian Deadlift (5kg×1)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット（各脚）</span>
+                <span class="meta-chip reps">💎 10-12回</span>
+                <span class="meta-chip rest">😤 45秒休</span>
+                <span class="meta-chip tempo">⏳ 3-1-2-1</span>
+                <span class="weight-badge">🏋️ 5kg×1</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>片脚で立ち、反対の脚を後方に伸ばしながら上体を前傾。ハムストリングスと臀筋に強烈なストレッチをかける。バランスを取ること自体がコアトレーニングにもなる。3秒ネガティブで下ろし、ボトムで1秒ホールド。左右の筋力差の解消にも効果的。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">3</span>
+                <span class="exercise-name">グルートブリッジ マーチ</span>
+              </div>
+              <div class="exercise-name-en">Glute Bridge March (自重)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 各脚12回（計24歩）</span>
+                <span class="meta-chip rest">😤 30秒休</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>グルートブリッジの頂点で腰を落とさずキープしたまま、左右の脚を交互にマーチング（膝を胸に引き付ける）。臀筋を常にアイソメトリックに収縮させ続けるため、自重でも臀筋が燃えるように痛くなる。腰が落ちたらセット終了。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">カーフ</div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">4</span>
+                <span class="exercise-name">シングルレッグカーフレイズ</span>
+              </div>
+              <div class="exercise-name-en">Single-Leg Calf Raise (5kg×1 + 自重)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 4セット（各脚）</span>
+                <span class="meta-chip reps">💎 20-25回</span>
+                <span class="meta-chip rest">😤 30秒休</span>
+                <span class="meta-chip tempo">⏳ 2-2-3-0</span>
+                <span class="weight-badge">🏋️ 5kg×1</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>階段や厚い本の端に立ち、片脚でカーフレイズ。片手にダンベル5kg、もう一方の手で壁を支える。<strong>頂点で2秒ホールド</strong>、3秒で最大限に踵を下ろしてストレッチ。片脚にすることで自重＋5kgでも十分な負荷。最終セットは限界後にバウンシング（小刻みな反復）で10回追加。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-label">コア仕上げ</div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">5</span>
+                <span class="exercise-name">パロフプレス風アイソメトリック</span>
+              </div>
+              <div class="exercise-name-en">Pallof Hold with Dumbbell (5kg×1)</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット（各側）</span>
+                <span class="meta-chip reps">💎 20秒ホールド</span>
+                <span class="meta-chip rest">😤 20秒休</span>
+                <span class="weight-badge">🏋️ 5kg×1</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>立った状態でダンベルを片手で胸の前に持ち、腕を前方に伸ばす。体がダンベル側に回旋しないよう、腹斜筋と腹横筋でアンチローテーションを行う。ウエストを引き締めながら体幹の安定性を高める種目。左右各側で行う。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">6</span>
+                <span class="exercise-name">プランク to ダウンドッグ</span>
+              </div>
+              <div class="exercise-name-en">Plank to Downward Dog</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 3セット</span>
+                <span class="meta-chip reps">💎 10回</span>
+                <span class="meta-chip rest">😤 30秒休</span>
+                <span class="meta-chip tempo">⏳ 2-1-2-1</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>プランクポジションからお尻を高く持ち上げてダウンドッグに移行し、戻る動作を繰り返す。コアの安定性＋前鋸筋の活性化＋肩のストレッチを同時に行える複合種目。最後のクールダウンも兼ねた仕上げ。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" onclick="toggleCard(this)">
+          <div class="exercise-top">
+            <div>
+              <div class="exercise-name-row">
+                <span class="exercise-number">7</span>
+                <span class="exercise-name">ストマックバキューム</span>
+              </div>
+              <div class="exercise-name-en">Stomach Vacuum</div>
+              <div class="exercise-meta">
+                <span class="meta-chip sets">🔄 5セット</span>
+                <span class="meta-chip reps">💎 20-30秒ホールド</span>
+                <span class="meta-chip rest">😤 20秒休</span>
+              </div>
+            </div>
+            <button class="expand-btn" aria-label="詳細を表示">▼</button>
+          </div>
+          <div class="exercise-details">
+            <div class="exercise-details-inner">
+              <div class="detail-note">
+                <strong>ポイント：</strong>今週2回目のバキューム。今回は立った状態で行い、より実践的な姿勢での腹横筋コントロールを練習。フィジークのステージでバキュームポーズができると評価が大きく上がる。息を吐き切り、お腹を背骨に近づけるイメージでキープ。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SUNDAY: REST ========== -->
+    <div class="day-panel" id="panel-sun">
+      <div class="rest-day-card">
+        <span class="rest-icon">😴</span>
+        <h2>Complete Rest Day</h2>
+        <p>1週間のトレーニングお疲れ様でした。<br>今日は完全休養日。身体をリセットして来週に備えましょう。</p>
+        <ul class="rest-tips">
+          <li><span class="tip-icon">📊</span>1週間のトレーニングを振り返り、重量・回数を記録</li>
+          <li><span class="tip-icon">🍽️</span>タンパク質を体重×2.0g、炭水化物も適度に摂取</li>
+          <li><span class="tip-icon">🧘</span>フォームローラーで筋膜リリース（15分）</li>
+          <li><span class="tip-icon">📸</span>プログレスフォト（経過写真）の撮影日にしよう</li>
+          <li><span class="tip-icon">💤</span>8時間以上の睡眠で成長ホルモンの分泌を最大化</li>
+          <li><span class="tip-icon">🫁</span>バキュームポーズ練習OK（毎日の習慣にしよう）</li>
+          <li><span class="tip-icon">🎯</span>来週は回数やセット数を1つ増やすことを目標に</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Rakuten Affiliate Motion Widget -->
+  <div style="max-width: 468px; margin: 32px auto 0; padding: 0 16px; text-align: center;">
+    <script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="51890dab.b82f6cbc.51890dac.6a102d06";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="468x160";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1774767674814";</script><script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>⚠️ トレーニングは正しいフォームで行ってください。痛みを感じた場合はすぐに中止してください。<br>
+    器具: 自重 + ダンベル5kg×2 | テンポ表記: ネガティブ-ボトム-ポジティブ-トップ（秒）</p>
+  </footer>
+
+  <script>
+    // ===== TAB SWITCHING =====
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.day-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const day = tab.dataset.day;
+
+        // Update active tab
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Update active panel
+        panels.forEach(p => p.classList.remove('active'));
+        const targetPanel = document.getElementById(`panel-${day}`);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
+
+        // Scroll tab into view
+        tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+        // Close all expanded cards
+        document.querySelectorAll('.exercise-card.expanded').forEach(card => {
+          card.classList.remove('expanded');
+        });
+      });
+    });
+
+    // ===== CARD EXPAND/COLLAPSE =====
+    function toggleCard(card) {
+      // Don't toggle if clicking the expand button specifically handled
+      card.classList.toggle('expanded');
+    }
+
+    // Prevent expand button from double-toggling
+    document.querySelectorAll('.expand-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.exercise-card');
+        card.classList.toggle('expanded');
+      });
+    });
+
+    // ===== AUTO-SELECT TODAY =====
+    function selectToday() {
+      const dayMap = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      const today = new Date().getDay();
+      const todayKey = dayMap[today];
+
+      const todayTab = document.querySelector(`[data-day="${todayKey}"]`);
+      if (todayTab) {
+        todayTab.click();
+
+        // Add today badge
+        const badge = document.createElement('span');
+        badge.className = 'today-badge';
+        badge.textContent = 'TODAY';
+        todayTab.appendChild(badge);
+      }
+    }
+
+    // ===== SMOOTH ENTRANCE ANIMATION =====
+    function animateOnLoad() {
+      const elements = document.querySelectorAll('.header, .stats-bar, .program-info, .tabs-container');
+      elements.forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, i * 100);
+      });
+    }
+
+    // ===== INTERSECTION OBSERVER FOR CARDS =====
+    function setupScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.exercise-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(15px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(card);
+      });
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', () => {
+      animateOnLoad();
+      setTimeout(selectToday, 300);
+      setTimeout(setupScrollAnimations, 500);
+    });
+  </script>
+</body>
+</html>
