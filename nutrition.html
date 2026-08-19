@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition & Supplements - フィジークへの道</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-card-hover: rgba(255, 255, 255, 0.07);
+      --bg-glass: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(255, 255, 255, 0.12);
+      --text-primary: #f0f0f5;
+      --text-secondary: #9a9ab0;
+      --text-muted: #5a5a72;
+      --accent-1: #6c5ce7;
+      --accent-2: #a29bfe;
+      --accent-3: #fd79a8;
+      --accent-gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 50%, #fd79a8 100%);
+      --success: #00b894;
+      --warning: #fdcb6e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Background Orbs */
+    .bg-orbs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 20s infinite ease-in-out alternate;
+    }
+    .orb-1 {
+      top: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: rgba(108, 92, 231, 0.3);
+    }
+    .orb-2 {
+      bottom: -10%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: rgba(253, 121, 168, 0.2);
+      animation-delay: -5s;
+    }
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 50px) scale(1.1); }
+    }
+
+    /* Navigation */
+    .site-nav {
+      position: relative;
+      z-index: 20;
+      padding: 12px 1rem 0;
+    }
+    .site-nav-inner {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+    .nav-link:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+    .nav-link.active {
+      background: rgba(108, 92, 231, 0.15);
+      border-color: rgba(108, 92, 231, 0.4);
+      color: var(--accent-2);
+    }
+    .nav-icon { font-size: 0.9rem; }
+    .nav-text { white-space: nowrap; }
+
+    /* Layout */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeInDown 0.8s ease-out;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .header-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1s ease-out;
+    }
+    .stat-item {
+      text-align: center;
+      flex: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.25rem;
+    }
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+    }
+    @media (max-width: 600px) {
+      .stats-bar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-1) var(--bg-secondary);
+    }
+    .tabs::-webkit-scrollbar {
+      height: 4px;
+    }
+    .tabs::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+      border-radius: 4px;
+    }
+    .tabs::-webkit-scrollbar-thumb {
+      background: var(--accent-1);
+      border-radius: 4px;
+    }
+    .tab-btn {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .tab-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+    .tab-btn.active {
+      background: var(--accent-1);
+      color: white;
+      border-color: var(--accent-2);
+      box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Section Headers */
+    .section-header {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    /* Meal Card */
+    .meal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .meal-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+    .meal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.5rem;
+    }
+    .meal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .meal-items {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .pfc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pfc-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .badge-cal { color: var(--text-primary); border: 1px solid var(--border-subtle); }
+    .badge-p { color: var(--accent-2); border: 1px solid rgba(162, 155, 254, 0.3); background: rgba(162, 155, 254, 0.1); }
+    .badge-f { color: var(--warning); border: 1px solid rgba(253, 203, 110, 0.3); background: rgba(253, 203, 110, 0.1); }
+    .badge-c { color: var(--success); border: 1px solid rgba(0, 184, 148, 0.3); background: rgba(0, 184, 148, 0.1); }
+
+    /* Nutrition Summary */
+    .nutrition-summary {
+      background: linear-gradient(145deg, rgba(108, 92, 231, 0.1), rgba(253, 121, 168, 0.05));
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+    .summary-item .label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+    .summary-item .value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-family: 'Outfit', sans-serif;
+    }
+    .val-cal { color: var(--text-primary); }
+    .val-p { color: var(--accent-2); }
+    .val-f { color: var(--warning); }
+    .val-c { color: var(--success); }
+    
+    @media (max-width: 500px) {
+      .nutrition-summary {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Tip Box */
+    .tip-box {
+      background: rgba(0, 184, 148, 0.1);
+      border-left: 4px solid var(--success);
+      border-radius: 0 12px 12px 0;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+    .tip-box strong {
+      color: var(--success);
+    }
+
+    /* Supplements Section */
+    .supplements-section {
+      margin-top: 4rem;
+    }
+    .supp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+    .supp-header {
+      padding: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .supp-header:hover {
+      background: var(--bg-card-hover);
+    }
+    .supp-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .supp-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .stars {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+    }
+    .stars-3 { color: var(--warning); }
+    .stars-2 { color: #b2bec3; }
+    .stars-1 { color: var(--text-muted); }
+    
+    .expand-icon {
+      color: var(--text-secondary);
+      transition: transform 0.3s ease;
+    }
+    .supp-card.expanded .expand-icon {
+      transform: rotate(180deg);
+    }
+    
+    .supp-details {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+      background: rgba(0,0,0,0.2);
+    }
+    .supp-card.expanded .supp-details {
+      padding: 0 1.25rem 1.25rem;
+      max-height: 500px;
+      opacity: 1;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 0.5rem;
+    }
+    .supp-detail-item {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+    .supp-detail-item span {
+      font-weight: 600;
+      color: var(--accent-2);
+      display: inline-block;
+      width: 80px;
+    }
+
+    /* Basic Rules */
+    .rules-section {
+      margin-top: 4rem;
+    }
+    .rules-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+    .rule-block {
+      margin-bottom: 1.5rem;
+    }
+    .rule-block:last-child {
+      margin-bottom: 0;
+    }
+    .rule-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .rule-list {
+      list-style-type: none;
+      padding-left: 1.5rem;
+    }
+    .rule-list li {
+      position: relative;
+      margin-bottom: 0.4rem;
+      color: var(--text-secondary);
+    }
+    .rule-list li::before {
+      content: "•";
+      color: var(--accent-1);
+      position: absolute;
+      left: -1rem;
+      font-weight: bold;
+    }
+
+    /* Affiliate / Footer */
+    .affiliate-container {
+      margin: 4rem 0 2rem;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .affiliate-container h3 {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="nav-link">
+        <span class="nav-icon">🏋️</span>
+        <span class="nav-text">ダンベルVer</span>
+      </a>
+      <a href="bodyweight.html" class="nav-link">
+        <span class="nav-icon">💪</span>
+        <span class="nav-text">自重Ver</span>
+      </a>
+      <a href="nutrition.html" class="nav-link active">
+        <span class="nav-icon">🍽️</span>
+        <span class="nav-text">食事&サプリ</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Nutrition & Supplements</h1>
+      <p class="header-desc">フィジーク体型を目指すための食事計画とサプリメントガイド（体重70kg想定）</p>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-label">Daily Avg</div>
+        <div class="stat-value">2,200 <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:normal;">kcal</span></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Protein Target</div>
+        <div class="stat-value">150g+</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Meals Frequency</div>
+        <div class="stat-value">6 <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:normal;">食/day</span></div>
+      </div>
+    </div>
+
+    <!-- Meal Plan Section -->
+    <section>
+      <h2 class="section-header">🍽️ 1週間の食事メニュー</h2>
+      
+      <div class="tabs">
+        <button class="tab-btn active" data-target="mon">月</button>
+        <button class="tab-btn" data-target="tue">火</button>
+        <button class="tab-btn" data-target="wed">水</button>
+        <button class="tab-btn" data-target="thu">木</button>
+        <button class="tab-btn" data-target="fri">金</button>
+        <button class="tab-btn" data-target="sat">土</button>
+        <button class="tab-btn" data-target="sun">日</button>
+      </div>
+
+      <!-- MONDAY -->
+      <div id="mon" class="tab-content active">
+        <div class="tip-box">
+          <strong>💡 ポイント:</strong> 胸・三頭のPushデイ。トレーニング前後の炭水化物をしっかり確保し、エネルギー切れを防ぎましょう。
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header">
+            <span class="meal-title">🌅 朝食</span>
+          </div>
+          <div class="meal-items">オートミール80g + プロテイン1スクープ + バナナ1本 + はちみつ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">520 kcal</span>
+            <span class="pfc-badge badge-p">P: 35g</span>
+            <span class="pfc-badge badge-f">F: 8g</span>
+            <span class="pfc-badge badge-c">C: 82g</span>
+          </div>
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header">
+            <span class="meal-title">🍎 午前間食</span>
+          </div>
+          <div class="meal-items">ギリシャヨーグルト200g + ミックスナッツ15g</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">210 kcal</span>
+            <span class="pfc-badge badge-p">P: 20g</span>
+            <span class="pfc-badge badge-f">F: 9g</span>
+            <span class="pfc-badge badge-c">C: 14g</span>
+          </div>
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header">
+            <span class="meal-title">🍱 昼食</span>
+          </div>
+          <div class="meal-items">鶏むね肉150g + 玄米200g + ブロッコリー100g + 味噌汁</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">560 kcal</span>
+            <span class="pfc-badge badge-p">P: 42g</span>
+            <span class="pfc-badge badge-f">F: 8g</span>
+            <span class="pfc-badge badge-c">C: 78g</span>
+          </div>
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header">
+            <span class="meal-title">⚡ 午後間食（トレ前）</span>
+          </div>
+          <div class="meal-items">おにぎり1個 + バナナ1本</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">280 kcal</span>
+            <span class="pfc-badge badge-p">P: 5g</span>
+            <span class="pfc-badge badge-f">F: 2g</span>
+            <span class="pfc-badge badge-c">C: 60g</span>
+          </div>
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header">
+            <span class="meal-title">🥩 夕食（トレ後）</span>
+          </div>
+          <div class="meal-items">サーモン150g + さつまいも200g + サラダ + プロテイン1スクープ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">620 kcal</span>
+            <span class="pfc-badge badge-p">P: 48g</span>
+            <span class="pfc-badge badge-f">F: 18g</span>
+            <span class="pfc-badge badge-c">C: 68g</span>
+          </div>
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header">
+            <span class="meal-title">🌙 就寝前</span>
+          </div>
+          <div class="meal-items">カゼインプロテイン or ギリシャヨーグルト100g + はちみつ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">180 kcal</span>
+            <span class="pfc-badge badge-p">P: 25g</span>
+            <span class="pfc-badge badge-f">F: 3g</span>
+            <span class="pfc-badge badge-c">C: 12g</span>
+          </div>
+        </div>
+
+        <div class="nutrition-summary">
+          <div class="summary-item">
+            <div class="label">Total Calories</div>
+            <div class="value val-cal">2,370</div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Protein</div>
+            <div class="value val-p">175g</div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Fat</div>
+            <div class="value val-f">48g</div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Carbs</div>
+            <div class="value val-c">314g</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TUESDAY -->
+      <div id="tue" class="tab-content">
+        <div class="tip-box">
+          <strong>💡 ポイント:</strong> 背中・二頭のPullデイ。和菓子は脂質が少なく、素早いエネルギー補給に最適です。
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌅 朝食</span></div>
+          <div class="meal-items">全卵2個スクランブル + 全粒粉トースト2枚 + アボカド1/4</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">480 kcal</span><span class="pfc-badge badge-p">P: 24g</span><span class="pfc-badge badge-f">F: 22g</span><span class="pfc-badge badge-c">C: 46g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍎 午前間食</span></div>
+          <div class="meal-items">プロテインシェイク + りんご1個</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">230 kcal</span><span class="pfc-badge badge-p">P: 25g</span><span class="pfc-badge badge-f">F: 2g</span><span class="pfc-badge badge-c">C: 28g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍱 昼食</span></div>
+          <div class="meal-items">豚ヒレ肉150g + 雑穀米200g + ほうれん草お浸し + 豆腐の味噌汁</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">540 kcal</span><span class="pfc-badge badge-p">P: 40g</span><span class="pfc-badge badge-f">F: 10g</span><span class="pfc-badge badge-c">C: 70g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">⚡ 午後間食（トレ前）</span></div>
+          <div class="meal-items">和菓子（大福）1個 + BCAA</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">200 kcal</span><span class="pfc-badge badge-p">P: 4g</span><span class="pfc-badge badge-f">F: 1g</span><span class="pfc-badge badge-c">C: 44g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🥩 夕食（トレ後）</span></div>
+          <div class="meal-items">鶏もも肉（皮なし）180g + パスタ80g + トマトソース + 粉チーズ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">580 kcal</span><span class="pfc-badge badge-p">P: 45g</span><span class="pfc-badge badge-f">F: 12g</span><span class="pfc-badge badge-c">C: 68g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌙 就寝前</span></div>
+          <div class="meal-items">プロテイン1スクープ + 無調整豆乳200ml</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">210 kcal</span><span class="pfc-badge badge-p">P: 30g</span><span class="pfc-badge badge-f">F: 6g</span><span class="pfc-badge badge-c">C: 10g</span>
+          </div>
+        </div>
+        
+        <div class="nutrition-summary">
+          <div class="summary-item"><div class="label">Total Calories</div><div class="value val-cal">2,240</div></div>
+          <div class="summary-item"><div class="label">Protein</div><div class="value val-p">168g</div></div>
+          <div class="summary-item"><div class="label">Fat</div><div class="value val-f">53g</div></div>
+          <div class="summary-item"><div class="label">Carbs</div><div class="value val-c">266g</div></div>
+        </div>
+      </div>
+
+      <!-- WEDNESDAY -->
+      <div id="wed" class="tab-content">
+        <div class="tip-box">
+          <strong>💡 ポイント:</strong> 脚デイ。消費カロリーが大きいため、しっかり栄養を補給。赤身ステーキで鉄分と亜鉛も摂取します。
+        </div>
+        
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌅 朝食</span></div>
+          <div class="meal-items">プロテインパンケーキ（オーツ+プロテイン+卵）+ メープルシロップ少量</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">450 kcal</span><span class="pfc-badge badge-p">P: 35g</span><span class="pfc-badge badge-f">F: 10g</span><span class="pfc-badge badge-c">C: 55g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍎 午前間食</span></div>
+          <div class="meal-items">ゆで卵2個 + ミニトマト</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">160 kcal</span><span class="pfc-badge badge-p">P: 14g</span><span class="pfc-badge badge-f">F: 10g</span><span class="pfc-badge badge-c">C: 4g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍱 昼食</span></div>
+          <div class="meal-items">マグロたたき丼（マグロ150g + 玄米200g）+ 味噌汁 + サラダ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">520 kcal</span><span class="pfc-badge badge-p">P: 42g</span><span class="pfc-badge badge-f">F: 5g</span><span class="pfc-badge badge-c">C: 72g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">⚡ 午後間食（トレ前）</span></div>
+          <div class="meal-items">干し芋50g + プロテインバー1本</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">310 kcal</span><span class="pfc-badge badge-p">P: 18g</span><span class="pfc-badge badge-f">F: 5g</span><span class="pfc-badge badge-c">C: 50g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🥩 夕食（トレ後）</span></div>
+          <div class="meal-items">牛赤身ステーキ150g + じゃがいも200g + アスパラガス + プロテイン</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">650 kcal</span><span class="pfc-badge badge-p">P: 52g</span><span class="pfc-badge badge-f">F: 15g</span><span class="pfc-badge badge-c">C: 72g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌙 就寝前</span></div>
+          <div class="meal-items">カッテージチーズ100g + はちみつ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">130 kcal</span><span class="pfc-badge badge-p">P: 17g</span><span class="pfc-badge badge-f">F: 4g</span><span class="pfc-badge badge-c">C: 8g</span>
+          </div>
+        </div>
+
+        <div class="nutrition-summary">
+          <div class="summary-item"><div class="label">Total Calories</div><div class="value val-cal">2,220</div></div>
+          <div class="summary-item"><div class="label">Protein</div><div class="value val-p">178g</div></div>
+          <div class="summary-item"><div class="label">Fat</div><div class="value val-f">49g</div></div>
+          <div class="summary-item"><div class="label">Carbs</div><div class="value val-c">261g</div></div>
+        </div>
+      </div>
+
+      <!-- THURSDAY -->
+      <div id="thu" class="tab-content">
+        <div class="tip-box">
+          <strong>💡 ポイント:</strong> 休養日。カロリーと炭水化物を少し抑え、回復を促すタンパク質はキープします。
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌅 朝食</span></div>
+          <div class="meal-items">全卵2個 + 全粒粉トースト1枚 + アボカド1/4 + トマト</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">400 kcal</span><span class="pfc-badge badge-p">P: 20g</span><span class="pfc-badge badge-f">F: 22g</span><span class="pfc-badge badge-c">C: 30g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍎 午前間食</span></div>
+          <div class="meal-items">ギリシャヨーグルト150g + ブルーベリー + はちみつ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">180 kcal</span><span class="pfc-badge badge-p">P: 15g</span><span class="pfc-badge badge-f">F: 4g</span><span class="pfc-badge badge-c">C: 22g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍱 昼食</span></div>
+          <div class="meal-items">鶏むね肉120g + そば1人前 + 温泉卵 + ねぎ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">480 kcal</span><span class="pfc-badge badge-p">P: 38g</span><span class="pfc-badge badge-f">F: 8g</span><span class="pfc-badge badge-c">C: 60g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">⚡ 午後間食</span></div>
+          <div class="meal-items">プロテイン1スクープ + バナナ1本</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">230 kcal</span><span class="pfc-badge badge-p">P: 27g</span><span class="pfc-badge badge-f">F: 2g</span><span class="pfc-badge badge-c">C: 28g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🥩 夕食</span></div>
+          <div class="meal-items">白身魚（タラ）150g + 玄米150g + 野菜炒め（多め）</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">450 kcal</span><span class="pfc-badge badge-p">P: 35g</span><span class="pfc-badge badge-f">F: 8g</span><span class="pfc-badge badge-c">C: 56g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌙 就寝前</span></div>
+          <div class="meal-items">カゼインプロテイン or 無脂肪牛乳300ml</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">150 kcal</span><span class="pfc-badge badge-p">P: 20g</span><span class="pfc-badge badge-f">F: 3g</span><span class="pfc-badge badge-c">C: 12g</span>
+          </div>
+        </div>
+
+        <div class="nutrition-summary">
+          <div class="summary-item"><div class="label">Total Calories</div><div class="value val-cal">1,890</div></div>
+          <div class="summary-item"><div class="label">Protein</div><div class="value val-p">155g</div></div>
+          <div class="summary-item"><div class="label">Fat</div><div class="value val-f">47g</div></div>
+          <div class="summary-item"><div class="label">Carbs</div><div class="value val-c">208g</div></div>
+        </div>
+      </div>
+
+      <!-- FRIDAY -->
+      <div id="fri" class="tab-content">
+        <div class="tip-box">
+          <strong>💡 ポイント:</strong> 肩・腕デイ。鮭などから良質な脂質を摂取し、関節のケアを意識しましょう。
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌅 朝食</span></div>
+          <div class="meal-items">オートミール80g + ホエイプロテイン + ブルーベリー + くるみ10g</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">480 kcal</span><span class="pfc-badge badge-p">P: 33g</span><span class="pfc-badge badge-f">F: 12g</span><span class="pfc-badge badge-c">C: 64g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍎 午前間食</span></div>
+          <div class="meal-items">サラダチキン1個 + ミニトマト</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">130 kcal</span><span class="pfc-badge badge-p">P: 24g</span><span class="pfc-badge badge-f">F: 2g</span><span class="pfc-badge badge-c">C: 2g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍱 昼食</span></div>
+          <div class="meal-items">鮭弁当（鮭120g + 白米200g + 副菜）</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">560 kcal</span><span class="pfc-badge badge-p">P: 32g</span><span class="pfc-badge badge-f">F: 12g</span><span class="pfc-badge badge-c">C: 80g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">⚡ 午後間食（トレ前）</span></div>
+          <div class="meal-items">おにぎり1個 + バナナ1本</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">280 kcal</span><span class="pfc-badge badge-p">P: 5g</span><span class="pfc-badge badge-f">F: 2g</span><span class="pfc-badge badge-c">C: 60g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🥩 夕食（トレ後）</span></div>
+          <div class="meal-items">鶏むね肉180g + さつまいも150g + ブロッコリー + プロテイン</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">600 kcal</span><span class="pfc-badge badge-p">P: 55g</span><span class="pfc-badge badge-f">F: 6g</span><span class="pfc-badge badge-c">C: 72g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌙 就寝前</span></div>
+          <div class="meal-items">ギリシャヨーグルト150g + プロテイン1/2スクープ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">180 kcal</span><span class="pfc-badge badge-p">P: 25g</span><span class="pfc-badge badge-f">F: 4g</span><span class="pfc-badge badge-c">C: 14g</span>
+          </div>
+        </div>
+
+        <div class="nutrition-summary">
+          <div class="summary-item"><div class="label">Total Calories</div><div class="value val-cal">2,230</div></div>
+          <div class="summary-item"><div class="label">Protein</div><div class="value val-p">174g</div></div>
+          <div class="summary-item"><div class="label">Fat</div><div class="value val-f">38g</div></div>
+          <div class="summary-item"><div class="label">Carbs</div><div class="value val-c">292g</div></div>
+        </div>
+      </div>
+
+      <!-- SATURDAY -->
+      <div id="sat" class="tab-content">
+        <div class="tip-box">
+          <strong>💡 ポイント:</strong> 週末の脚トレ（軽め〜中等度）。餅は非常に優れたカーボ源です。
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌅 朝食</span></div>
+          <div class="meal-items">全卵2個 + 納豆1パック + 玄米150g + 味噌汁</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">480 kcal</span><span class="pfc-badge badge-p">P: 28g</span><span class="pfc-badge badge-f">F: 16g</span><span class="pfc-badge badge-c">C: 56g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍎 午前間食</span></div>
+          <div class="meal-items">プロテインシェイク + みかん1個</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">180 kcal</span><span class="pfc-badge badge-p">P: 25g</span><span class="pfc-badge badge-f">F: 2g</span><span class="pfc-badge badge-c">C: 16g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍱 昼食</span></div>
+          <div class="meal-items">豚ヒレカツ（揚げない）150g + 雑穀米200g + キャベツ千切り + 味噌汁</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">560 kcal</span><span class="pfc-badge badge-p">P: 38g</span><span class="pfc-badge badge-f">F: 10g</span><span class="pfc-badge badge-c">C: 78g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">⚡ 午後間食（トレ前）</span></div>
+          <div class="meal-items">餅2個 + あんこ少量</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">280 kcal</span><span class="pfc-badge badge-p">P: 5g</span><span class="pfc-badge badge-f">F: 1g</span><span class="pfc-badge badge-c">C: 62g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🥩 夕食（トレ後）</span></div>
+          <div class="meal-items">鶏むね肉150g + うどん1玉 + 温泉卵 + わかめスープ + プロテイン</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">600 kcal</span><span class="pfc-badge badge-p">P: 52g</span><span class="pfc-badge badge-f">F: 10g</span><span class="pfc-badge badge-c">C: 72g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌙 就寝前</span></div>
+          <div class="meal-items">カゼインプロテイン + 無調整豆乳200ml</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">200 kcal</span><span class="pfc-badge badge-p">P: 28g</span><span class="pfc-badge badge-f">F: 6g</span><span class="pfc-badge badge-c">C: 10g</span>
+          </div>
+        </div>
+
+        <div class="nutrition-summary">
+          <div class="summary-item"><div class="label">Total Calories</div><div class="value val-cal">2,300</div></div>
+          <div class="summary-item"><div class="label">Protein</div><div class="value val-p">176g</div></div>
+          <div class="summary-item"><div class="label">Fat</div><div class="value val-f">45g</div></div>
+          <div class="summary-item"><div class="label">Carbs</div><div class="value val-c">294g</div></div>
+        </div>
+      </div>
+
+      <!-- SUNDAY -->
+      <div id="sun" class="tab-content">
+        <div class="tip-box">
+          <strong>💡 ポイント:</strong> 休養日。チートデイにする場合は日曜の昼食か夕食の1食だけ好きなものを食べるのがおすすめです。
+        </div>
+
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌅 朝食</span></div>
+          <div class="meal-items">フレンチトースト（全粒粉パン + 卵1個 + 低脂肪乳）+ フルーツ</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">380 kcal</span><span class="pfc-badge badge-p">P: 18g</span><span class="pfc-badge badge-f">F: 10g</span><span class="pfc-badge badge-c">C: 54g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍎 午前間食</span></div>
+          <div class="meal-items">ギリシャヨーグルト200g + グラノーラ少量</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">200 kcal</span><span class="pfc-badge badge-p">P: 18g</span><span class="pfc-badge badge-f">F: 5g</span><span class="pfc-badge badge-c">C: 22g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🍱 昼食</span></div>
+          <div class="meal-items">刺身定食（マグロ・サーモン）+ 玄米150g + サラダ + 味噌汁</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">480 kcal</span><span class="pfc-badge badge-p">P: 38g</span><span class="pfc-badge badge-f">F: 10g</span><span class="pfc-badge badge-c">C: 52g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">⚡ 午後間食</span></div>
+          <div class="meal-items">プロテインバー1本</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">200 kcal</span><span class="pfc-badge badge-p">P: 20g</span><span class="pfc-badge badge-f">F: 7g</span><span class="pfc-badge badge-c">C: 20g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🥩 夕食</span></div>
+          <div class="meal-items">鶏もも肉（皮なし）150g + 野菜カレー（ルー少なめ）+ 玄米150g</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">520 kcal</span><span class="pfc-badge badge-p">P: 35g</span><span class="pfc-badge badge-f">F: 12g</span><span class="pfc-badge badge-c">C: 68g</span>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-header"><span class="meal-title">🌙 就寝前</span></div>
+          <div class="meal-items">カゼインプロテイン</div>
+          <div class="pfc-badges">
+            <span class="pfc-badge badge-cal">120 kcal</span><span class="pfc-badge badge-p">P: 24g</span><span class="pfc-badge badge-f">F: 1g</span><span class="pfc-badge badge-c">C: 4g</span>
+          </div>
+        </div>
+
+        <div class="nutrition-summary">
+          <div class="summary-item"><div class="label">Total Calories</div><div class="value val-cal">1,900</div></div>
+          <div class="summary-item"><div class="label">Protein</div><div class="value val-p">153g</div></div>
+          <div class="summary-item"><div class="label">Fat</div><div class="value val-f">45g</div></div>
+          <div class="summary-item"><div class="label">Carbs</div><div class="value val-c">220g</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supplements Section -->
+    <section class="supplements-section">
+      <h2 class="section-header">💊 推奨サプリメント</h2>
+      <p style="color:var(--text-secondary); margin-bottom:1.5rem;">効率的な筋肉の成長と回復のために推奨されるサプリメントを優先度順に紹介します。</p>
+
+      <div class="supp-card">
+        <div class="supp-header" onclick="toggleSupp(this)">
+          <div class="supp-title-wrap">
+            <span class="stars stars-3">★★★</span>
+            <span class="supp-title">ホエイプロテイン (Whey Protein)</span>
+          </div>
+          <span class="expand-icon">▼</span>
+        </div>
+        <div class="supp-details">
+          <div class="supp-detail-item"><span>効果</span> 筋タンパク質合成の促進、手軽なタンパク質補給</div>
+          <div class="supp-detail-item"><span>摂取量</span> 体重×0.4g を1回分として1日2-3回（トレ後必須）</div>
+          <div class="supp-detail-item"><span>タイミング</span> トレーニング直後（30分以内）、朝食時、間食</div>
+          <div class="supp-detail-item"><span>補足</span> WPI（アイソレート）は吸収が速くお腹にも優しい。コスパ重視ならWPC（コンセントレート）でOK。</div>
+        </div>
+      </div>
+
+      <div class="supp-card">
+        <div class="supp-header" onclick="toggleSupp(this)">
+          <div class="supp-title-wrap">
+            <span class="stars stars-3">★★★</span>
+            <span class="supp-title">クレアチンモノハイドレート</span>
+          </div>
+          <span class="expand-icon">▼</span>
+        </div>
+        <div class="supp-details">
+          <div class="supp-detail-item"><span>効果</span> 筋力・パワー向上、筋肉量の増加促進、回復力向上</div>
+          <div class="supp-detail-item"><span>摂取量</span> 毎日5g（ローディング不要）</div>
+          <div class="supp-detail-item"><span>タイミング</span> いつでもOK（トレ後のプロテインと一緒が便利）</div>
+          <div class="supp-detail-item"><span>補足</span> 最もエビデンスが豊富なサプリメント。水分を多めに摂取すること。</div>
+        </div>
+      </div>
+
+      <div class="supp-card">
+        <div class="supp-header" onclick="toggleSupp(this)">
+          <div class="supp-title-wrap">
+            <span class="stars stars-3">★★★</span>
+            <span class="supp-title">カゼインプロテイン (Casein Protein)</span>
+          </div>
+          <span class="expand-icon">▼</span>
+        </div>
+        <div class="supp-details">
+          <div class="supp-detail-item"><span>効果</span> 就寝中の筋分解抑制、持続的なアミノ酸供給</div>
+          <div class="supp-detail-item"><span>摂取量</span> 25-30g</div>
+          <div class="supp-detail-item"><span>タイミング</span> 就寝30分前</div>
+          <div class="supp-detail-item"><span>補足</span> ホエイとカゼインの使い分けが理想。就寝前はカゼイン一択。</div>
+        </div>
+      </div>
+
+      <div class="supp-card">
+        <div class="supp-header" onclick="toggleSupp(this)">
+          <div class="supp-title-wrap">
+            <span class="stars stars-2">★★☆</span>
+            <span class="supp-title">マルチビタミン&ミネラル</span>
+          </div>
+          <span class="expand-icon">▼</span>
+        </div>
+        <div class="supp-details">
+          <div class="supp-detail-item"><span>効果</span> 代謝サポート、免疫機能維持、微量栄養素の不足補完</div>
+          <div class="supp-detail-item"><span>摂取量</span> 製品表示に従う（1日1-2錠が一般的）</div>
+          <div class="supp-detail-item"><span>タイミング</span> 朝食後</div>
+          <div class="supp-detail-item"><span>補足</span> トレーニングで消耗しやすいビタミンB群・亜鉛・マグネシウムを含むものを選ぶ。</div>
+        </div>
+      </div>
+
+      <div class="supp-card">
+        <div class="supp-header" onclick="toggleSupp(this)">
+          <div class="supp-title-wrap">
+            <span class="stars stars-2">★★☆</span>
+            <span class="supp-title">ビタミンD (Vitamin D3)</span>
+          </div>
+          <span class="expand-icon">▼</span>
+        </div>
+        <div class="supp-details">
+          <div class="supp-detail-item"><span>効果</span> 骨密度維持、テストステロン分泌サポート、免疫強化</div>
+          <div class="supp-detail-item"><span>摂取量</span> 2,000-4,000 IU/日</div>
+          <div class="supp-detail-item"><span>タイミング</span> 朝食後（脂溶性なので食事と一緒に）</div>
+          <div class="supp-detail-item"><span>補足</span> 日本人の多くが不足。特に室内トレーニングが中心の場合は必須級。</div>
+        </div>
+      </div>
+
+      <div class="supp-card">
+        <div class="supp-header" onclick="toggleSupp(this)">
+          <div class="supp-title-wrap">
+            <span class="stars stars-2">★★☆</span>
+            <span class="supp-title">フィッシュオイル (EPA+DHA)</span>
+          </div>
+          <span class="expand-icon">▼</span>
+        </div>
+        <div class="supp-details">
+          <div class="supp-detail-item"><span>効果</span> 抗炎症作用、関節保護、心血管機能サポート</div>
+          <div class="supp-detail-item"><span>摂取量</span> EPA+DHA合計で1,000-2,000mg/日</div>
+          <div class="supp-detail-item"><span>タイミング</span> 食事と一緒に（吸収率アップ）</div>
+          <div class="supp-detail-item"><span>補足</span> 青魚を週3回以上食べている場合は不要。サプリで摂る場合は酸化に注意。</div>
+        </div>
+      </div>
+
+      <div class="supp-card">
+        <div class="supp-header" onclick="toggleSupp(this)">
+          <div class="supp-title-wrap">
+            <span class="stars stars-1">★☆☆</span>
+            <span class="supp-title">EAA/BCAA</span>
+          </div>
+          <span class="expand-icon">▼</span>
+        </div>
+        <div class="supp-details">
+          <div class="supp-detail-item"><span>効果</span> トレーニング中の筋分解抑制、疲労軽減</div>
+          <div class="supp-detail-item"><span>摂取量</span> EAA 10-15g or BCAA 5-10g</div>
+          <div class="supp-detail-item"><span>タイミング</span> トレーニング中（ワークアウトドリンクに混ぜる）</div>
+          <div class="supp-detail-item"><span>補足</span> 食事でタンパク質が十分に摂れていれば優先度は低い。トレーニング前後のプロテインで代用可。</div>
+        </div>
+      </div>
+
+      <div class="supp-card">
+        <div class="supp-header" onclick="toggleSupp(this)">
+          <div class="supp-title-wrap">
+            <span class="stars stars-1">★☆☆</span>
+            <span class="supp-title">グルタミン (L-Glutamine)</span>
+          </div>
+          <span class="expand-icon">▼</span>
+        </div>
+        <div class="supp-details">
+          <div class="supp-detail-item"><span>効果</span> 免疫機能サポート、消化管の健康維持</div>
+          <div class="supp-detail-item"><span>摂取量</span> 5-10g/日</div>
+          <div class="supp-detail-item"><span>タイミング</span> 就寝前 or トレーニング後</div>
+          <div class="supp-detail-item"><span>補足</span> ハードトレーニング期や体調を崩しやすい時期に有効。通常期は食事から十分摂取可能。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Basic Nutrition Rules -->
+    <section class="rules-section">
+      <div class="rules-card">
+        <div class="rule-block">
+          <h3 class="rule-title">📐 PFCバランスの基本</h3>
+          <ul class="rule-list">
+            <li>タンパク質 (P): 体重 × 2.0-2.2g（最優先）</li>
+            <li>脂質 (F): 総カロリーの20-25%</li>
+            <li>炭水化物 (C): 残りのカロリーで調整</li>
+          </ul>
+        </div>
+        
+        <div class="rule-block">
+          <h3 class="rule-title">⏰ 食事タイミング</h3>
+          <ul class="rule-list">
+            <li>トレ1-2時間前: 炭水化物中心の軽食</li>
+            <li>トレ直後: プロテイン + 高GI炭水化物</li>
+            <li>就寝前: カゼインプロテイン or ギリシャヨーグルト</li>
+          </ul>
+        </div>
+
+        <div class="rule-block">
+          <h3 class="rule-title">💧 水分摂取</h3>
+          <ul class="rule-list">
+            <li>1日2-3リットルを目標</li>
+            <li>トレーニング中は15分ごとに水分補給</li>
+            <li>クレアチン摂取中は+500ml</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Affiliate Section -->
+    <div class="affiliate-container">
+      <h3>おすすめトレーニンググッズ</h3>
+      <!-- Rakuten Affiliate Widget -->
+      <script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="0d54f5fc.5947a1bc.0d54f5fd.e1e92d83";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="468x160";rakuten_target="_blank";rakuten_theme="gray";rakuten_color_bg="FFFFFF";rakuten_color_text="000000";rakuten_color_link="666666";rakuten_color_price="990000";rakuten_color_border="EEEEEE";rakuten_color_button="666666";rakuten_color_button_text="FFFFFF";rakuten_color_button_hover="333333";rakuten_recommend="on";rakuten_auto_mode="on";rakuten_adNetworkId="a8Net";rakuten_adNetworkUrl="https%3A%2F%2Frpx.a8.net%2Fsvt%2Fejp%3Fa8mat%3D3TL70H%2B34B3Q2%2B2HOM%2BBS629%26rakuten%3Dy%26a8ejpredirect%3D";rakuten_pointbackId="a8mat=3TL70H+34B3Q2+2HOM+BS629";</script><script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/maco_widget.js"></script>
+    </div>
+
+    <footer>
+      <p>⚠️ 栄養情報は一般的な目安です。個人の体格・活動量・目標によって調整してください。<br>アレルギーや持病がある方は医師にご相談ください。</p>
+    </footer>
+  </div>
+
+  <script>
+    // Tab Switching
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons and content
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked button and target content
+        button.classList.add('active');
+        const targetId = button.getAttribute('data-target');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    // Supplement Card Expand/Collapse
+    function toggleSupp(header) {
+      const card = header.parentElement;
+      card.classList.toggle('expanded');
+    }
+  </script>
+</body>
+</html>

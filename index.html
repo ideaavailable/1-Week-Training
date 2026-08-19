@@ -775,6 +775,47 @@
       font-weight: 600;
       color: var(--warning);
     }
+
+    /* ===== SITE NAVIGATION ===== */
+    .site-nav {
+      position: relative;
+      z-index: 20;
+      padding: 12px 1rem 0;
+    }
+    .site-nav-inner {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+    .nav-link:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+    .nav-link.active {
+      background: rgba(108, 92, 231, 0.15);
+      border-color: rgba(108, 92, 231, 0.4);
+      color: var(--accent-2);
+    }
+    .nav-icon { font-size: 0.9rem; }
+    .nav-text { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -785,6 +826,24 @@
     <div class="bg-orb bg-orb-2"></div>
     <div class="bg-orb bg-orb-3"></div>
   </div>
+
+  <!-- Site Navigation -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="nav-link active">
+        <span class="nav-icon">🏋️</span>
+        <span class="nav-text">ダンベルVer</span>
+      </a>
+      <a href="bodyweight.html" class="nav-link">
+        <span class="nav-icon">💪</span>
+        <span class="nav-text">自重Ver</span>
+      </a>
+      <a href="nutrition.html" class="nav-link">
+        <span class="nav-icon">🍽️</span>
+        <span class="nav-text">食事&サプリ</span>
+      </a>
+    </div>
+  </nav>
 
   <!-- Header -->
   <header class="header">
